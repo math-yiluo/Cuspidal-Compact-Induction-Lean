@@ -1,0 +1,5 @@
+Modules 431, direct external inputs 157, unique declarations 4425, repeated entries 1
+Shared theorem Langlands.Geometry.Building.MaximalUnramified.BuildingData.moyPrasad.congr_simp, same proof term true. Checking body under Langlands.Geometry.Building.MaximalUnramified.BuildingData.moyPrasad.congr_simp._independentReplay
+Shared theorem Langlands.Geometry.Building.ParahoricBuildingData.CentralizerFiltration.moyPrasadPlus.eq_1, same proof term true. Checking body under Langlands.Geometry.Building.ParahoricBuildingData.CentralizerFiltration.moyPrasadPlus.eq_1._independentReplay
+Loaded 20700 external modules. Replaying new declarations.
+PASS 431 modules, 4425 declarations, no new axioms

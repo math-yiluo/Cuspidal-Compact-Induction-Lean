@@ -1,0 +1,72 @@
+{
+  "both": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "by_kind": {
+      "axiom": 3,
+      "constructor": 2780,
+      "definition": 42251,
+      "inductive": 2545,
+      "opaque": 51,
+      "quotient": 4,
+      "recursor": 465,
+      "theorem": 179512
+    },
+    "declarations": 227611,
+    "induction_declarations": 2930,
+    "induction_modules": 378,
+    "names_sha256": "72ec06b5a1dd0acfa107bd96850bd7c27ca10be5511652824c873078dba604c6",
+    "source_modules": 11580
+  },
+  "roots": {
+    "CuspidalInduction.NamedOrbits.section12": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "by_kind": {
+        "axiom": 3,
+        "constructor": 2041,
+        "definition": 25482,
+        "inductive": 1847,
+        "opaque": 43,
+        "quotient": 4,
+        "recursor": 366,
+        "theorem": 95602
+      },
+      "declarations": 125388,
+      "induction_declarations": 1068,
+      "induction_modules": 143,
+      "names_sha256": "e9599bd891223f6ec96e62976fbc3ccd8a2357416b4cc6bf87f0041877d00816",
+      "source_modules": 5005
+    },
+    "Langlands.cuspidalCompactInduction": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "by_kind": {
+        "axiom": 3,
+        "constructor": 2780,
+        "definition": 42242,
+        "inductive": 2545,
+        "opaque": 51,
+        "quotient": 4,
+        "recursor": 465,
+        "theorem": 179457
+      },
+      "declarations": 227547,
+      "induction_declarations": 2896,
+      "induction_modules": 370,
+      "names_sha256": "6aae56047d1d74b67fea9c97a56913f48e4f9c25d6cf62783649157a719aa1e3",
+      "source_modules": 11570
+    }
+  },
+  "rows_sha256": "a2741845130ac7e02998460e9bf0fd3a0f26acfde19001a471b0acea5b07b28d",
+  "shared": 125324
+}

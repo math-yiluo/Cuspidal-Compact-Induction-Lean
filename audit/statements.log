@@ -1,0 +1,122 @@
+theorem Langlands.cuspidalCompactInduction.{k, u, v, w, z} : ∀ {F : Type u} [inst : Field F] [inst_1 : ValuativeRel F]
+  [inst_2 : TopologicalSpace F] [inst_3 : IsNonarchimedeanLocalField F]
+  (G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)) (hG : G.IsConnectedReductive),
+  CuspidalInduction.CompactInductionStatement G hG :=
+fun {F} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] G hG =>
+  let x := hG.isAffineHom;
+  CuspidalInduction.assemble Langlands.Geometry.Building.groupAxiomsExistence Langlands.Geometry.Building.prasadRational
+    Langlands.BruhatTits.SpecialCompact.jointSpecialCompactBasisExistence
+    Langlands.Covering.KaplanSzpruch.localSplittings Langlands.Covering.KaplanSzpruch.localSplittings G hG
+    CuspidalInduction.characterFiltration
+def CuspidalInduction.CompactInductionStatement.{k, u, v, w, z} : {F : Type u} →
+  [inst : Field F] →
+    [inst_1 : ValuativeRel F] →
+      [inst_2 : TopologicalSpace F] →
+        [IsNonarchimedeanLocalField F] →
+          (G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)) → G.IsConnectedReductive → Prop :=
+fun {F} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] G hG =>
+  ∃ D,
+    D.SatisfiesGroupAxioms ∧
+      ∃ h,
+        CuspidalInduction.OrdinaryDepth.Definition24 D.base (CuspidalInduction.RootMotion.Actual.weak h)
+            (CuspidalInduction.RootMotion.Actual.strict h) ∧
+          (∀ (x : D.base.ReducedBuilding), ∃ M red, CuspidalInduction.RootMotion.Actual.ReductiveReduction h red) ∧
+            ∀ (κ : Type k) [inst_4 : Field κ],
+              ↑(ringChar (IsLocalRing.ResidueField ↥(ValuativeRel.valuation F).integer)) ≠ 0 →
+                CuspidalInduction.FieldTheorems κ D.base (CuspidalInduction.RootMotion.Actual.weak h)
+                    (CuspidalInduction.RootMotion.Actual.strict h) ∧
+                  CuspidalInduction.NamedOrbits h κ
+def CuspidalInduction.FieldTheorems.{k, u, v, w, z} : {F : Type u} →
+  [inst : Field F] →
+    [inst_1 : ValuativeRel F] →
+      [inst_2 : TopologicalSpace F] →
+        [inst_3 : IsNonarchimedeanLocalField F] →
+          {G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)} →
+            [inst_4 : AlgebraicGeometry.IsAffineHom G.X.hom] →
+              (κ : Type k) →
+                [Field κ] →
+                  (D : Langlands.Geometry.Building.ParahoricBuildingData G) →
+                    (D.ReducedBuilding → NNReal → Subgroup G.rationalPoints) →
+                      (D.ReducedBuilding → NNReal → Subgroup G.rationalPoints) → Prop :=
+fun {F} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] {G}
+    [AlgebraicGeometry.IsAffineHom G.X.hom] κ [Field κ] D J K =>
+  CuspidalInduction.Theorem11 κ J K ∧
+    ∀ (E : Type v) [inst_6 : Group E] [inst_7 : TopologicalSpace E] [inst_8 : IsTopologicalGroup E] [T2Space E]
+      (q : E →* G.rationalPoints),
+      CuspidalInduction.Cover.Extension q → ∀ (Cyc : Subgroup κˣ) (e : ↥q.ker ≃* ↥Cyc), CuspidalInduction.TheoremA4 e K
+def CuspidalInduction.Theorem11.{k, u, t, w, z} : {F : Type u} →
+  [inst : Field F] →
+    [inst_1 : TopologicalSpace F] →
+      {G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)} →
+        [inst_2 : AlgebraicGeometry.IsAffineHom G.X.hom] →
+          {X : Type t} →
+            [MulAction G.rationalPoints X] →
+              (κ : Type k) →
+                [Field κ] →
+                  [IsTopologicalGroup G.rationalPoints] →
+                    (X → NNReal → Subgroup G.rationalPoints) → (X → NNReal → Subgroup G.rationalPoints) → Prop :=
+fun {F} [Field F] [TopologicalSpace F] {G} [AlgebraicGeometry.IsAffineHom G.X.hom] {X} [MulAction G.rationalPoints X] κ
+    [Field κ] [IsTopologicalGroup G.rationalPoints] J K =>
+  (∀ (A : Langlands.SmoothRep κ G.rationalPoints),
+      Nontrivial ↑A.obj →
+        IsLeast (CuspidalInduction.depths A.representation K) (CuspidalInduction.depth A.representation K)) ∧
+    ∃ O,
+      (∀ (A : Langlands.SmoothRep κ G.rationalPoints) (h : CuspidalInduction.Cuspidal G A),
+          Langlands.IsAdmissible A.representation ∧
+            CuspidalInduction.Realizes A.representation K (O A h) ∧
+              CuspidalInduction.OrbitTypes A.representation (O A h) ∧ CuspidalInduction.PositiveType J K A (O A h)) ∧
+        ∀ (A B : Langlands.SmoothRep κ G.rationalPoints) (h : CuspidalInduction.Cuspidal G A)
+          (l : CuspidalInduction.Cuspidal G B) (a : A.representation.Equiv B.representation),
+          CuspidalInduction.transport a (O A h) = O B l
+def CuspidalInduction.TheoremA4.{k, u, v, t, w, z} : {κ : Type k} →
+  [inst : Field κ] →
+    {F : Type u} →
+      [inst_1 : Field F] →
+        [TopologicalSpace F] →
+          {G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)} →
+            [AlgebraicGeometry.IsAffineHom G.X.hom] →
+              {E : Type v} →
+                [inst_4 : Group E] →
+                  [inst_5 : TopologicalSpace E] →
+                    {q : E →* G.rationalPoints} →
+                      {X : Type t} →
+                        [MulAction G.rationalPoints X] →
+                          [IsTopologicalGroup E] →
+                            {Cyc : Subgroup κˣ} → ↥q.ker ≃* ↥Cyc → (X → NNReal → Subgroup G.rationalPoints) → Prop :=
+fun {κ} [Field κ] {F} [Field F] [TopologicalSpace F] {G} [AlgebraicGeometry.IsAffineHom G.X.hom] {E} [Group E]
+    [TopologicalSpace E] {q} {X} [MulAction G.rationalPoints X] [IsTopologicalGroup E] {Cyc} e K =>
+  Langlands.Covering.KaplanSzpruch.LocalCoverProperties q ∧
+    DiscreteTopology ↥q.ker ∧
+      IsCyclic ↥Cyc ∧
+        IsUnit ↑(Nat.card ↥q.ker) ∧
+          (∀ (A : Langlands.SmoothRep κ E),
+              A.IsIrreducible →
+                (∀ (ζ : ↥Cyc) (v : ↑A.obj), (A.representation ↑(e.symm ζ)) v = ↑↑ζ • v) →
+                  CuspidalInduction.Cover.DepthLaw K q A.representation ∧
+                    CuspidalInduction.Cover.levelsAt K q A.representation =
+                        Set.Ici (CuspidalInduction.Cover.coverDepth K q A.representation) ∧
+                      ∃! j, CuspidalInduction.Cover.Present j A.representation) ∧
+            ∃ (C : CuspidalInduction.Canonical q), C.Coherent K ∧ CuspidalInduction.GenuineAssignment C e K
+'Langlands.cuspidalCompactInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.characterFiltration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.field_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.named_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.common_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.common_genuine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.NamedOrbits.section12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.Cover.DepthLaw.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.Cover.union_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.SeparatedFamily.full_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.Inertia.intersection_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.LeftModel.bijective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.Geometry.Building.groupAxiomsExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.Geometry.Building.prasadRational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.Geometry.Building.characterMoyPrasadBuildingTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.Geometry.Building.characterMoyPrasadDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Langlands.BruhatTits.SpecialCompact.jointSpecialCompactBasisExistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Langlands.Covering.KaplanSzpruch.localSplittings' depends on axioms: [propext, Classical.choice, Quot.sound]

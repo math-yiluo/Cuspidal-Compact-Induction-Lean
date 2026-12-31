@@ -21,7 +21,9 @@ The mathematical reference is Martin H. Weissman, [*Cuspidal representations of 
 
 This is a source extraction from [Langlands Library](https://github.com/math-yiluo/Langlands-lib), published snapshot `30e197dd1734f951bf6fe4c386bc58c15c2697fd`. It includes 10,159 Lean modules with their companion pages. The [snapshot record](audit/snapshot.json) identifies the original commit, source hashes, module counts and dependencies. The [module graph](audit/module-graph.tsv) is computed at module boundaries. See [source notices](ORIGINS.md) for provenance.
 
-**Verification status.** This first extraction is awaiting its own kernel replay, axiom checks and semantic review.
+**Verification in progress.** The source, module replay, build comparison, and axiom checks passed. The [empty-environment replay](scripts/Reachable.lean) is still running. The [verification record](VERIFICATION.md) describes the completed checks and the [semantic comparison](SEMANTICS.md) connects the paper to the definitions.
+
+The short [Lean examples](Examples.lean) extract the ordinary inducing subspace and the occurring splitting with a genuine inducing orbit.
 
 ## Building
 
@@ -32,6 +34,7 @@ python3 scripts/verify.py
 lake exe cache get
 lake build Proof
 lake env lean Proof.lean
+lake env lean Examples.lean
 ```
 
-For a smaller target, `lake build Langlands.Representation.CuspidalInduction.RationalStatements` builds the two representation-theoretic statements and their prerequisites. The full target includes the construction of the building data. [Proof.lean](Proof.lean) is a consumer of the published theorem.
+For a smaller target, `lake build Langlands.Representation.CuspidalInduction.RationalStatements` builds the two representation-theoretic statements and their prerequisites. The full target includes the construction of the building data. To reproduce both kernel checks after the build, run `python3 scripts/reproduce.py --skip-lake-build`. [Proof.lean](Proof.lean) is a consumer of the published theorem.

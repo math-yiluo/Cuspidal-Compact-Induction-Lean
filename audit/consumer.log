@@ -1,0 +1,19 @@
+@Langlands.cuspidalCompactInduction : ∀ {F : Type u_2} [inst : Field F] [inst_1 : ValuativeRel F]
+  [inst_2 : TopologicalSpace F] [inst_3 : IsNonarchimedeanLocalField F]
+  (G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)) (hG : G.IsConnectedReductive),
+  CuspidalInduction.CompactInductionStatement G hG
+@CuspidalInduction.NamedOrbits.section12 : ∀ {κ : Type u_1} [inst : Field κ] {F : Type u_2} [inst_1 : Field F]
+  [inst_2 : ValuativeRel F] [inst_3 : TopologicalSpace F] [inst_4 : IsNonarchimedeanLocalField F]
+  {G : Langlands.GroupScheme (AlgebraicGeometry.Spec ↧F)} [inst_5 : AlgebraicGeometry.IsAffineHom G.X.hom]
+  {D : Langlands.Geometry.Building.ParahoricBuildingData G} {h : CuspidalInduction.RootMotion.Actual.ChartData D}
+  [inst_6 : IsTopologicalGroup G.rationalPoints] [inst_7 : T2Space G.rationalPoints],
+  CuspidalInduction.NamedOrbits h κ →
+    (∀ (A : Langlands.SmoothRep κ G.rationalPoints),
+        CuspidalInduction.Cuspidal G A →
+          CuspidalInduction.PointTransport D (MonoidHom.id G.rationalPoints) A (CuspidalInduction.commonOrbit h ⋯ A)) ∧
+      ∀ (B : Type u_3) [inst_8 : Group B] [inst_9 : TopologicalSpace B] [inst_10 : IsTopologicalGroup B]
+        [inst_11 : T2Space B] (f : B →* G.rationalPoints) (c : CuspidalInduction.Cover.Extension f) (Cyc : Subgroup κˣ)
+        (e : ↥f.ker ≃* ↥Cyc) (C : CuspidalInduction.Canonical f) (A : Langlands.SmoothRep κ B),
+        C.GenuineInput e A → CuspidalInduction.PointTransport D f A (CuspidalInduction.commonOrbit h c A)
+'Langlands.cuspidalCompactInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.NamedOrbits.section12' depends on axioms: [propext, Classical.choice, Quot.sound]
