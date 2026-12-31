@@ -1,0 +1,29 @@
+name = "CuspidalCompactInduction"
+version = "0.1.0"
+defaultTargets = ["Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Langlands"
+globs = ["Langlands.+"]
+
+[[lean_lib]]
+name = "Nyll"
+globs = ["Nyll.+"]
+
+[[lean_lib]]
+name = "StacksCore"
+globs = ["StacksCore.+"]
+
+[[lean_lib]]
+name = "StacksFrontier"
+globs = ["StacksFrontier.+"]
+
+[[lean_lib]]
+name = "Proof"
+roots = ["Proof"]
+globs = ["Proof"]

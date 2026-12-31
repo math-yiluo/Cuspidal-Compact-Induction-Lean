@@ -1,0 +1,40 @@
+{
+  "source_project": "math-yiluo/Langlands-lib",
+  "selection": "published Langlands Library source snapshot",
+  "source_commit": "30e197dd1734f951bf6fe4c386bc58c15c2697fd",
+  "source_git_tree": "899443bf9e7ddf08c1748273fbf8368fdcdc4225",
+  "source_snapshot_sha256": "87a8b008d46d81968e72cb1da3d18e778b0ff11c724ff2e2a5499ceabf1b3051",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "module_roots": {
+    "Langlands": 10106,
+    "Nyll": 16,
+    "StacksCore": 1,
+    "StacksFrontier": 36
+  },
+  "module_count": 10159,
+  "note_count": 10159,
+  "entry_module": "Langlands.Representation.CuspidalInduction",
+  "theorem": "Langlands.cuspidalCompactInduction",
+  "module_graph_sha256": "5b8b8316e1eb031e1b0f81a5a67baf8bc7028ad4c0cc114e40438f98805f3af4",
+  "sources_sha256": "84d5ecadbbf4348b72020c3953712b3f5e9eb947f89650627d84b0f941e2ff4d",
+  "build_files": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "licenses/Anthropic-FLT/ATTRIBUTION.md": "698fb76c8d80b2ed78ebd48b271f2ee5815b3654fb8ec5c699b21b16ce0d9698",
+    "licenses/Anthropic-FLT/LICENSE": "746bc52848eabf8765635fe532e0680756a10b18e7b3fb26e7433ab4edf34034",
+    "licenses/Anthropic-FLT/NOTICE": "42b1821f19a6aaa25e6811d22ab8f2fdc6433d4a37bc810b1cfafa5b6dd6b0b6",
+    "licenses/FontaineWintenberger/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "licenses/Hironaka/LICENSE": "264657a12e15dbde8b757b70a07a71c6f9dd076ebd119cc25d9b301420dd6971",
+    "licenses/ImperialCollegeLondon-FLT/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "licenses/Mathlib/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "licenses/NYLL/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "licenses/NYLL/NOTICE": "bf19eab77be48af60691e32428ed2126785de7d36f975d06f286d28d80f71e22",
+    "licenses/RiemannHypothesis/SOURCE.md": "133c476cf99469db6104765b046a7467c11257921459e83fa56f4f30794e287b",
+    "licenses/Stacks/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "licenses/WeilConjectures/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "lakefile.toml": "8e75c5a42d37e787abb8558c680f99b074c86aba9c1290fadef7373e9f92e0a2",
+    "lake-manifest.json": "bd84adfbe6544ca366d4fe3f25022871e4fb9d2ccc69c4d2ca2c0ba95222ae49",
+    "Proof.lean": "7a94d51b8874b05410125d15a5cbb1051e2aa8a1506a787b83705b7eaee97eac"
+  }
+}
