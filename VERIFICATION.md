@@ -1,6 +1,24 @@
 # Verification of the compact induction proof
 
-The subject of this audit is the [first extracted revision](https://github.com/math-yiluo/Cuspidal-Compact-Induction-Lean/tree/7c908cf3d1dafdd3aab546c287bb0936957c12e1). The results below apply to the exact files in its [source inventory](audit/sources.sha256). The [semantic comparison](SEMANTICS.md) explains the mathematical meaning of the hypotheses and the two conclusions.
+The original audit below concerns the [first extracted revision](https://github.com/math-yiluo/Cuspidal-Compact-Induction-Lean/tree/7c908cf3d1dafdd3aab546c287bb0936957c12e1). The results below apply to the exact files in its [source inventory](audit/sources.sha256). The [semantic comparison](SEMANTICS.md) explains the mathematical meaning of the hypotheses and the two conclusions.
+
+## Supplement for version 101
+
+The [source record](audit/v101/manifest.json) identifies the [second publication](https://github.com/math-yiluo/Langlands-lib/commit/feeaaae46603764c96e7b47c20d7df7005a39b49). It adds one paired module, [ProjectorComparison](Langlands/Representation/CuspidalInduction/ProjectorComparison.lean), and revises the entry's Markdown page. The original 10,159 Lean files and the two theorem roots are unchanged. The comparison imports three modules already in the extracted closure.
+
+Using the independent build of the original modules, Lean 4.35.0 compiled the new source in isolation. [Comparison.lean](Comparison.lean) checks the nine comparison theorems and a pre-existing cover theorem. All ten axiom sets contain exactly `propext`, `Classical.choice` and `Quot.sound`. The separate [replay checker](scripts/ReplayComparison.lean) excludes the comparison module from the imported environment and replays its 11 declarations, including generated declarations. It checks all nine theorem names and rejects new axioms, unsafe or partial declarations. See the [axiom output](audit/v101/axioms.log) and [replay output](audit/v101/replay.log).
+
+This is a module replay over imports. The earlier empty-environment replay covers exactly the two original roots. The new comparison theorems are separate results. No earlier reachability count includes them.
+
+To repeat just the supplement after fetching the dependencies, run
+
+```sh
+lake build Langlands.Representation.CuspidalInduction.ProjectorComparison Langlands.Representation.CuspidalInduction.SplitProjector
+lake env lean Comparison.lean
+lake env lean --run scripts/ReplayComparison.lean audit/v101/module.txt
+```
+
+The full reproduction script also checks this supplement. When passing `--skip-lake-build`, build both `Proof` and the comparison module first.
 
 ## Identity and scope
 

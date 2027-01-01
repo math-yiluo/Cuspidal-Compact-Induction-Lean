@@ -42,3 +42,22 @@ for key, (file_hash, release, separate, mode) in records.items():
     if (mode == 'compiled') != (key in added) or len(release) != 64 or len(separate) != 64:
         raise SystemExit('Wrong build record ' + key)
 print('Verified evidence hashes, declaration reachability, partial exclusion and build inventories')
+
+extraMods = (audit / 'v101/module.txt').read_text().splitlines()
+addition = 'Langlands.Representation.CuspidalInduction.ProjectorComparison'
+if extraMods != [addition] or addition in names:
+    raise SystemExit('Comparison module inventory differs')
+lines = Path(addition.replace('.', '/') + '.lean').read_text(encoding='utf-8').splitlines()
+imports = {l[7:] for l in lines if l.startswith('import ')}
+if imports != set(json.loads((audit / 'v101/manifest.json').read_text())['imports']) or not imports <= names:
+    raise SystemExit('The comparison has different imports')
+expected = [l.split()[-1] for l in Path('Comparison.lean').read_text().splitlines()
+            if l.startswith('#print axioms ')]
+checks = (audit / 'v101/axioms.log').read_text(encoding='utf-8').splitlines()
+actual = [l.split("'")[1] for l in checks
+          if l.endswith('depends on axioms: [propext, Classical.choice, Quot.sound]')]
+if actual != expected or len(set(expected)) != 10:
+    raise SystemExit('Comparison axiom sets differ')
+if 'PASS 1 modules, 11 declarations, no new axioms' not in (audit / 'v101/replay.log').read_text().splitlines():
+    raise SystemExit('Missing comparison replay record')
+print('Verified the additional comparison module, ten axiom lists and replay record')

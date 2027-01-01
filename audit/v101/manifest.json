@@ -1,0 +1,22 @@
+{
+  "source_project": "math-yiluo/Langlands-lib",
+  "source_commit": "905700a4fce0251c50e77367da8e7c98d2fa1d81",
+  "library_mirror": "feeaaae46603764c96e7b47c20d7df7005a39b49",
+  "source_snapshot_sha256": "f7b1516c8cd02a29ace618821ad737da905f955bdaa5d42adbf804bc589a9d37",
+  "files": {
+    "Langlands/Representation/CuspidalInduction.md": "7223725d75b5cb509e816ca6a99c79616cbfa82fd9aac1837c9f5294b7fbe953",
+    "Langlands/Representation/CuspidalInduction/ProjectorComparison.lean": "6364e0b0ee88b80202ef4b65a80d4815400246964f3d002cf7a89f176187e8ea",
+    "Langlands/Representation/CuspidalInduction/ProjectorComparison.md": "5f18c4bf523465932d3a13a2e039e02d58154692634b4e76707a1965b4e37ec7"
+  },
+  "module": "Langlands.Representation.CuspidalInduction.ProjectorComparison",
+  "imports": [
+    "Langlands.Representation.CuspidalInduction.Purified",
+    "Langlands.Representation.CuspidalInduction.Opposite",
+    "Langlands.Representation.CuspidalInduction.Projector"
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "draft_101_sha256": "bbdf10f6e17ed5d867205aa253195cf5a43c227961d6b0ef1d96c490b0c40152",
+  "check": "Kernel replay of the additional module over its imports",
+  "separate_from_original_roots": true,
+  "version_70_base": "19c776a694586947cd72379ed6829e730a45d8da"
+}

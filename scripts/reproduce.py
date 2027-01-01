@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
 parser = argparse.ArgumentParser()
 parser.add_argument('--out', type=Path, default=Path('build/replay'))
-parser.add_argument('--skip-lake-build', action='store_true', help='use an existing build of Proof')
+parser.add_argument('--skip-lake-build', action='store_true', help='use existing builds of Proof and ProjectorComparison')
 args = parser.parse_args()
 out = args.out.resolve()
 out.mkdir(exist_ok=True, parents=True)
@@ -49,6 +49,15 @@ if hashlib.sha256(scan.read_bytes()).hexdigest() != info['module_graph_sha256']:
 axiom_sets(lean('proof', 'Proof.lean'), 'Proof.lean')
 axiom_sets(lean('statements', 'scripts/Statements.lean'), 'scripts/Statements.lean')
 lean('examples', 'Examples.lean')
+extra_module = 'Langlands.Representation.CuspidalInduction.ProjectorComparison'
+if not args.skip_lake_build:
+    subprocess.run(['lake', 'build', extra_module], check=True)
+axiom_sets(lean('comparison', 'Comparison.lean'), 'Comparison.lean')
+passed = lean('comparison-replay', '--run', 'scripts/ReplayComparison.lean', 'audit/v101/module.txt')
+if 'PASS 1 modules, 11 declarations, no new axioms' not in passed.read_text().splitlines():
+    raise SystemExit('Comparison module did not replay')
+print('Verified the comparison module over its imported dependencies')
+
 lean('declaration-scan', '--run', 'scripts/ScanDeclarations.lean', 'audit/proof.txt')
 lean('modules', '--run', 'scripts/CheckModules.lean', 'audit/induction.txt')
 replay = lean('kernel', '--run', 'scripts/Reachable.lean', str(out))

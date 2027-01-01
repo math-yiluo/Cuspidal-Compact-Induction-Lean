@@ -68,3 +68,54 @@ The [depth and uniqueness statements](Langlands/Representation/CuspidalInduction
 [OrbitTypes](Langlands/Representation/CuspidalInduction/OrbitTypes.lean#L16) includes a type test against irreducibles and an isomorphism of $k$-algebras $\operatorname{End}_{H_x}(W)\simeq\operatorname{End}_H(V)$. Both algebras can be nonscalar. The [transporter theorem](Langlands/Representation/CuspidalInduction/PointTransport.lean#L131) is a separate implication from the named choices in the main conclusion. For two members $(x,U)$ and $(y,W)$ of such an orbit, the intertwining space on the intersection of the stabilizers is nonzero precisely when $q(g)x=y$, with $q$ the identity in the ordinary case. The set of such $g$ is also the transporter of the subspaces.
 
 At positive ordinary depth [the parabolic test](Langlands/Representation/CuspidalInduction/RationalStatements.lean#L19) uses the **weak** group, giving $W\cap V^{J(x,r)\cap P(F)}=0$. The **strict** group fixes $W$. This extraction is confined to the general-coefficient statements and their supporting results. The complex inertial classification in Corollary 1.2 and the further complex refinements in Appendix A are outside its scope.
+
+## Version 101
+
+[Version 101](https://github.com/MartyWeissman/compact-induction-theorem/blob/b6864af6d2e85b08da536c91810216cee663d4c4/drafts/v101--CI-induction-101.pdf) retains the ordinary theorem as 1.2.1 and the genuine theorem as A.2.3. The [version 70](https://github.com/MartyWeissman/compact-induction-theorem/blob/ed183e6459395ec3f0e37f6609702271bb9f9ec3/CI-induction-70.pdf) theorem numbers remain in declaration names and historical references. The new PDF has SHA-256 `bbdf10f6e17ed5d867205aa253195cf5a43c227961d6b0ef1d96c490b0c40152`.
+
+| Version 70 | Version 101 | What the Lean statement uses |
+|---|---|---|
+| Theorem 1.1 | Theorem 1.2.1 | Irreducibility and vanishing of the Jacquet quotients for proper parabolics, full stabilizer and naturality of a selected orbit |
+| Definition 2.4 | Definition 2.3.1 | The same weak and strict levels over the valuation extending $v_F$ |
+| Proposition 12.1 | Proposition 12.1.1 | Agreement of evaluated histories, including extra cuts |
+| Definition A.2, Lemma A.3 | Definition A.2.1, Lemma A.2.2 | A single section on the union and the unique occurring splitting at the minimum |
+| Theorem A.4 | Theorem A.2.3 | Genuine inducing pair with a finite scalar kernel, allowing $p$ to divide the degree |
+
+The newer definition of cuspidality also covers reducible smooth modules. Both compact induction statements still assume irreducibility. In [the Lean input](Langlands/Representation/CuspidalInduction/RationalInput.lean#L19) the two conditions are packaged together.
+
+### Two comparisons checked in Lean
+
+[ProjectorComparison](Langlands/Representation/CuspidalInduction/ProjectorComparison.md) explains the following results. [Comparison.lean](Comparison.lean) checks the public names and their axioms.
+
+1. In version 70, Lemma 4.7, the auxiliary return map composed with the forward map yields $A^2$ on the restriction space, where $A$ is the restriction of $e_Ue_{\bar U}$ to its image. In version 101, Lemma 3.6.1, the composite yields $A$. The two return maps differ by precisely this factor. Thus `sameRetraction` identifies the normalized left inverses.
+2. In version 101, Definition 8.1.2, the same old facet and apartment must witness both incidence and purity. On an actual simple submodule a nonzero hit by the old projection suffices. The lemmas `twoTests`, `incidence` and `evaluatedSum` give this test and (9.1). Given a central operator on the same module satisfying the tests with the same local groups, factors and indices, `uniqueEvaluation` identifies it with `CutStep.purified`.
+
+For the cover, [`Cover.SectionAt.average_eq_full`](Langlands/Representation/CuspidalInduction/SplitProjector.lean#L86) already identifies the normalized average over the split image with the projector for the chosen genuine character of the full preimage. This matches the initial operation on p. 43. In particular no averaging over the entire preimage for ordinary invariants is needed.
+
+### Scope of the comparison
+
+For a local category-center idempotent $e_x$, the support of the system consists of points with $e_x\ne0$. Its evaluation on $V$ has support where $\pi(e_x)\ne0$. For example, the projector onto a nontrivial complex character of a finite cyclic group is zero on the trivial representation. A class absent from the given representation leaves no record in the evaluated operator. The decrease in dimension in the recursion is for the evaluated support.
+
+The new lemmas compare a single step with aligned data. They do not construct the universal system, prove its classwise propagation and support formula for arbitrary dimension, or identify all stages of an independently constructed universal recursion. The proof of the main theorem uses the one-orbit discrete case. The general orbit-by-orbit decomposition and the alternating-sum localization theorem have broader conclusions. The complex type refinements in Corollary 1.2.2 and §A.3 also remain outside this extraction.
+
+### Reading the older references in the proof files
+
+The following are destinations for a reader following the old argument. Several are changes in strength or in the order of proof, so a global replacement of numbers would be misleading.
+
+| Draft 70 | Draft 101 | Subject |
+|---|---|---|
+| §§2.3–2.4, Definition 2.5, Lemma 2.7, Proposition 2.8 | §§2.3–2.5, Definition 2.3.2, Lemma 2.5.1, Proposition 2.5.2 | Cuts, ordered factors and motion along a ray |
+| Definitions 3.4–3.6, Lemma 3.7, Proposition 3.8 | §§4.1–4.6, especially 4.6.3 and 4.6.5 | Consistency split into face identities and evaluated convexity |
+| Lemma 3.10, Proposition 3.11, Corollary 3.12, Proposition 3.13 | 5.3.1–5.3.3 and 5.5.2 | Finite support of a section, localization, refinement and the initial sheaf |
+| Proposition 4.3, Corollary 4.4, Lemmas 4.6–4.7 | 3.4.3–3.4.4, 3.5.2, 3.6.1–3.6.2 | Opposite averages, pure part and passage to a subgroup |
+| §5, especially Example 5.5 and Proposition 5.7 | §6, especially 6.4.1–6.4.3 | Changing depth, direction or apartment |
+| Definitions 6.3–6.4 and Proposition 6.7 | §§4.4 and 8.1–8.3, (9.1), 10.1.1–10.1.2 | Floating, selection, face identities and variation |
+| Definition 7.2, Lemma 7.4, Propositions 7.6–7.8 | §§7.2–7.4 and 8.4 | Propagation, incident facets and restriction to a smaller flat |
+| Lemmas 8.1–8.5, Proposition 8.6 | §§9.2–9.5, Theorem 9.1.1 | Construction of a line and proof of convexity |
+| Theorem 9.1, Corollary 9.2 | Theorems 8.2.1 and 9.1.1, Corollary 9.5.1 | Preservation separated into universal and evaluated assertions |
+| Lemmas 10.1–10.2, Proposition 10.3 | Lemmas 10.1.3–10.1.4, Proposition 10.2.1 | Increasing and decreasing depth, attainment and dimension |
+| Theorem 11.1, Lemma 11.5, Proposition 11.6 | Theorem 11.1.1, Lemma 11.4.1, Proposition 11.4.2 | Jacquet injection and the direction-independent crossing criterion |
+| Proposition 11.7, Theorem 11.8 | Proposition 11.6.1, Theorem 11.6.2 | Discreteness and dimension drop for a broader cuspidal input |
+| §12.2 | Proposition 5.4.1 and §12.2 | General discrete support and its specialization to one orbit |
+
+The historical numbers also occur in Lean comments, including the entry theorem, and in paired pages such as `History.md`, `Opposite.md`, `OrderedSpan.md`, `CoverMinimum.md` and `SplitIsotypic.md`. The index provides both references without renaming existing declarations.

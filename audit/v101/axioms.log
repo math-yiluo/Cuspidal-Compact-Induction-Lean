@@ -1,0 +1,18 @@
+@CuspidalInduction.Cover.SectionAt.average_eq_full : ∀ {κ : Type u_1} {V : Type u_2} [inst : Field κ]
+  [inst_1 : AddCommGroup V] [inst_2 : Module κ V] {G : Type u_3} {E : Type u_4} {T : Type u_5} [inst_3 : Group G]
+  [inst_4 : Group E] [inst_5 : TopologicalSpace G] [inst_6 : TopologicalSpace E] {q : E →* G} {K : T → Subgroup G}
+  (j : CuspidalInduction.Cover.SectionAt q K) {χ : ↥q.ker →* κˣ} {π : Representation κ E V}
+  [inst_7 : IsTopologicalGroup E] [inst_8 : IsTopologicalGroup G] [inst_9 : T2Space G] {p : ℕ}
+  (ext : CuspidalInduction.Cover.Extension q) (sm : Langlands.IsSmooth π) (gen : CuspidalInduction.Cover.Genuine χ π)
+  (x : T) (pro : Langlands.Cohomology.IsProPSubgroup p (K x)) (hp : ↑p ≠ 0),
+  Langlands.Compact.normalizedAverage π sm (j.lift x).range ⋯ ⋯ = j.fullProjector ext sm gen x pro hp
+'CuspidalInduction.ProjectorComparison.pureAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.compareBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.sameRetraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.split101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.onePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.twoTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.evaluatedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.ProjectorComparison.uniqueEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuspidalInduction.Cover.SectionAt.average_eq_full' depends on axioms: [propext, Classical.choice, Quot.sound]
