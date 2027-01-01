@@ -38,3 +38,9 @@ lake env lean Examples.lean
 ```
 
 For a smaller target, `lake build Langlands.Representation.CuspidalInduction.RationalStatements` builds the two representation-theoretic statements and their prerequisites. The full target includes the construction of the building data. To reproduce both kernel checks after the build, run `python3 scripts/reproduce.py --skip-lake-build`. [Proof.lean](Proof.lean) is a consumer of the published theorem.
+
+## License
+
+Original code, proofs and documentation in this repository are licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (`LicenseRef-MITNC-1.0`). Section 2 excludes Anthropic and the other parties defined there.
+
+This grant covers only rights held by the licensor. Third-party material in [external/](external/), [Langlands/](Langlands/) and elsewhere retains its original terms. See [source attribution](ORIGINS.md), [third-party licenses and notices](licenses/) and the [source note for material published without a license](licenses/RiemannHypothesis/SOURCE.md).
