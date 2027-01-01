@@ -34,7 +34,7 @@ with gzip.open(audit / 'objects.tsv.gz','rt',encoding='utf-8') as items:
     records = {r.split('\t')[0]: r.rstrip('\n').split('\t')[1:] for r in items}
 if set(records) != names or len(added) != 431:
     raise SystemExit('Object inventory differs')
-sources = {file: digest for digest,file in (l.split('  ',1) for l in
+sources = {file.removeprefix('external/'): digest for digest,file in (l.split('  ',1) for l in
            (audit / 'sources.sha256').read_text().splitlines())}
 for key, (file_hash, release, separate, mode) in records.items():
     if file_hash != sources[key.replace('.','/')+'.lean']:

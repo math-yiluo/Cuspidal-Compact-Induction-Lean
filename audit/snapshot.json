@@ -18,7 +18,7 @@
   "entry_module": "Langlands.Representation.CuspidalInduction",
   "theorem": "Langlands.cuspidalCompactInduction",
   "module_graph_sha256": "5b8b8316e1eb031e1b0f81a5a67baf8bc7028ad4c0cc114e40438f98805f3af4",
-  "sources_sha256": "84d5ecadbbf4348b72020c3953712b3f5e9eb947f89650627d84b0f941e2ff4d",
+  "sources_sha256": "1cc5583ebc76cdf5877a1692df37151b0b8bc2cabb74dc12696f70105c8be00c",
   "build_files": {
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "licenses/Anthropic-FLT/ATTRIBUTION.md": "698fb76c8d80b2ed78ebd48b271f2ee5815b3654fb8ec5c699b21b16ce0d9698",
@@ -33,8 +33,12 @@
     "licenses/RiemannHypothesis/SOURCE.md": "133c476cf99469db6104765b046a7467c11257921459e83fa56f4f30794e287b",
     "licenses/Stacks/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     "licenses/WeilConjectures/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "lakefile.toml": "8e75c5a42d37e787abb8558c680f99b074c86aba9c1290fadef7373e9f92e0a2",
+    "lakefile.toml": "7722acd5aaceafb08ba2214a875a89da8a42bc4a5449050bf85a8e79fd8ae77c",
     "lake-manifest.json": "bd84adfbe6544ca366d4fe3f25022871e4fb9d2ccc69c4d2ca2c0ba95222ae49",
     "Proof.lean": "7a94d51b8874b05410125d15a5cbb1051e2aa8a1506a787b83705b7eaee97eac"
-  }
+  },
+  "source_roots": [
+    "Langlands",
+    "external"
+  ]
 }

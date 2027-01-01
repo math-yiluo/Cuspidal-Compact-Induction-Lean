@@ -23,7 +23,7 @@ for line in (root / 'audit/sources.sha256').read_text(encoding='utf-8').splitlin
     pinned[rel] = sha
 sources = {p for p in pinned if p.endswith('.lean')}
 notes = {p for p in pinned if p.endswith('.md')}
-actual = {p.relative_to(root).as_posix() for folder in snapshot['module_roots']
+actual = {p.relative_to(root).as_posix() for folder in snapshot['source_roots']
           for p in (root / folder).rglob('*') if p.suffix in {'.lean', '.md'}}
 if actual != sources | notes or {p[:-5] + '.md' for p in sources} != notes:
     sys.exit('Source and note pairs do not match the inventory')

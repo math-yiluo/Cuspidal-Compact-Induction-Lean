@@ -10,7 +10,9 @@ def main (args : List String) : IO Unit := do
     todo := rest
     if visited.contains name then continue
     visited := visited.insert name
-    let f := "./" ++ name.replace "." "/" ++ ".lean"
+    let rel := name.replace "." "/" ++ ".lean"
+    let bundled := "external/" ++ rel
+    let f := if ← System.FilePath.pathExists bundled then bundled else rel
     if !(← System.FilePath.pathExists f) then
       IO.println ("P\t" ++ name)
       continue

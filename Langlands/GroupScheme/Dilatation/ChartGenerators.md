@@ -8,4 +8,4 @@ The regular-local-ring argument implements the regular equations used for the
 smooth centre in Kaletha–Prasad, *Bruhat–Tits Theory: A New Approach*, Appendix
 A.5.10, printed p. 635. The proof uses the Library's dimension criterion
 `Module.IsMaximalCohenMacaulay.isRegular_iff_ringKrullDim_add_length_eq_ringKrullDim`.
-[DimensionCriterion](../../../StacksFrontier/RingTheory/CohenMacaulay/RegularSequence/DimensionCriterion.md)
+[DimensionCriterion](../../../external/StacksFrontier/RingTheory/CohenMacaulay/RegularSequence/DimensionCriterion.md)

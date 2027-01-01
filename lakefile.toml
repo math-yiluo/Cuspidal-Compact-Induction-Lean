@@ -13,14 +13,17 @@ globs = ["Langlands.+"]
 
 [[lean_lib]]
 name = "Nyll"
+srcDir = "external"
 globs = ["Nyll.+"]
 
 [[lean_lib]]
 name = "StacksCore"
+srcDir = "external"
 globs = ["StacksCore.+"]
 
 [[lean_lib]]
 name = "StacksFrontier"
+srcDir = "external"
 globs = ["StacksFrontier.+"]
 
 [[lean_lib]]
