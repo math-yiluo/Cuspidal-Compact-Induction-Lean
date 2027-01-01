@@ -21,9 +21,9 @@ The mathematical reference is Martin H. Weissman, [*Cuspidal representations of 
 
 This is a source extraction from [Langlands Library](https://github.com/math-yiluo/Langlands-lib), published snapshot `30e197dd1734f951bf6fe4c386bc58c15c2697fd`. It includes 10,159 Lean modules with their companion pages. The [snapshot record](audit/snapshot.json) identifies the original commit, source hashes, module counts and dependencies. The [module graph](audit/module-graph.tsv) is computed at module boundaries. See [source notices](ORIGINS.md) for provenance.
 
-**Verification in progress.** The source, module replay, build comparison, and axiom checks passed. The [empty-environment replay](scripts/Reachable.lean) is still running. The [verification record](VERIFICATION.md) describes the completed checks and the [semantic comparison](SEMANTICS.md) connects the paper to the definitions.
+**Kernel verification passed.** Starting with an empty Lean kernel environment, the [checker](scripts/Reachable.lean) replayed all 227,611 declarations reachable from the main theorem and the intertwining criterion, including 179,512 theorems. The exact axioms are `propext`, `Classical.choice` and `Quot.sound`. A separate module check covered all 431 compact induction modules. See the [verification record](VERIFICATION.md), [kernel log](audit/kernel.log) and [semantic comparison](SEMANTICS.md).
 
-The short [Lean examples](Examples.lean) extract the ordinary inducing subspace and the occurring splitting with a genuine inducing orbit.
+The short [Lean examples](Examples.lean) extract the ordinary inducing subspace and the occurring splitting with a genuine inducing orbit. To verify the archived inventories without compiling Lean, run `python3 scripts/check_record.py`.
 
 ## Building
 

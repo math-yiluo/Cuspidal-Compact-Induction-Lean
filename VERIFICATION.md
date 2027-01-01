@@ -32,7 +32,7 @@ The [examples](Examples.lean) extract an ordinary inducing subspace and an occur
 
 **Replay over imports.** [CheckModules.lean](scripts/CheckModules.lean) starts with only the imports outside the compact induction subtree. It checks that none of the 431 modules is already loaded. It collects all 4,425 distinct declarations, rejects unsafe or partial inputs and new axioms, then invokes `Lean.Kernel.Environment.replay`. The [log](audit/module-replay.log) identifies two generated theorems also present in independent branches of the external imports. Their signatures and proofs agreed. The checker gave their copies fresh names and replayed the bodies too. This check includes auxiliary results unreachable from the two final roots.
 
-**Replay from empty is in progress.** The [checker](scripts/Reachable.lean) collected the declarations in the table. The traversal determines reachability and axioms. The independent acceptance of this entire graph from an empty kernel environment is still pending. See [coverage](audit/coverage.json).
+**Replay from empty.** [Reachable.lean](scripts/Reachable.lean) reads candidate terms from the compiled proof and follows dependencies through types, theorem proofs, definitions, opaque bodies, inductive blocks, constructors and recursor rules. It rejects unsafe or partial terms and any axiom outside the stated three. It then starts a new empty kernel environment, replays the collected terms and checks the resulting signatures and theorem bodies against the originals. Both roots and all 227,611 distinct reachable declarations passed. See the [kernel log](audit/kernel.log) and [coverage record](audit/coverage.json).
 
 | Root | Reachable declarations | Theorems |
 |---|---:|---:|
@@ -40,7 +40,7 @@ The [examples](Examples.lean) extract an ordinary inducing subspace and an occur
 | `CuspidalInduction.NamedOrbits.section12` | 125,388 | 95,602 |
 | Union, with 125,324 shared declarations counted once | 227,611 | 179,512 |
 
-The empty-environment check targets the transitive proof of these two statements. The module replay separately covers every new module over its external prerequisites. Both use the Lean kernel shipped with the pinned toolchain. An implementation of the kernel in a different language is outside this audit.
+The empty-environment check covers the transitive proof of these two statements. The module replay separately covers every new module over its external prerequisites. Both use the Lean kernel shipped with the pinned toolchain. An implementation of the kernel in a different language is outside this audit.
 
 **Axioms.** The exact axiom set for each root is `propext`, `Classical.choice` and `Quot.sound`. All 19 [named checks](scripts/Statements.lean) produced this set. The [whole-library scan](audit/declaration-scan.log) examined 183,315 entries in the 10,159 selected library modules. It found zero axiom declarations and zero direct references to `sorryAx`, `Lean.ofReduceBool`, `Lean.ofReduceNat` or `Lean.trustCompiler`. The 75 upstream partial entries have names ending in `._unsafe_rec`. None occurs in the declaration graph of either root.
 
@@ -48,11 +48,10 @@ The empty-environment check targets the transitive proof of these two statements
 
 Use a case-sensitive filesystem, Python 3.10 or later, Git, the [pinned Lean toolchain](lean-toolchain), and the recorded [Lake manifest](lake-manifest.json). The checkout contains source and verification records. Compiled objects are excluded.
 
-Check the recorded source inventory and dependency traversal offline with
+Check the recorded inventory, dependency traversal and checksums offline with
 
 ```sh
-python3 scripts/verify.py
-python3 scripts/coverage.py audit/declarations.tsv.gz audit/coverage.json
+python3 scripts/check_record.py
 ```
 
 To build the project and run both kernel checks locally, use
@@ -75,3 +74,4 @@ python3 scripts/coverage.py build/kernel/declarations.tsv
 * [Declaration graph](audit/declarations.tsv.gz) gives a numeric row identifier, provider module, declaration kind, name and space-separated dependency identifiers. The first two rows are the roots. [Coverage](scripts/coverage.py) reconstructs the two reachable sets, their intersection, name hashes and axiom sets.
 * [Header graph](audit/headers.tsv.gz) gives each loaded module and the imports recorded in its compiled header. [External inventory](audit/external.tsv.gz) gives module, package and SHA-256 of the source, main object, server part and private part. An empty part field indicates absence.
 * [Object inventory](audit/objects.tsv.gz) gives module, source hash, release object hash, independent object hash and build mode. The mode describes the independent run. [Rebuild rows](audit/rebuild.tsv) give module, UTC start and finish, exit code, warning count and compiler log hash. The optional [comparison utility](scripts/Compare.lean) takes two object directories and a module list.
+* [Evidence hashes](audit/evidence.sha256) protect the recorded files against accidental changes. The offline check recomputes them and checks set membership. Running the kernel again is a separate step.

@@ -1,0 +1,6 @@
+Collected 227611 declarations including 179512 theorems
+Axioms: propext, Classical.choice, Quot.sound
+Starting kernel replay from an empty environment
+Verified Langlands.cuspidalCompactInduction
+Verified CuspidalInduction.NamedOrbits.section12
+PASS: 227611 declarations in 13216963 ms

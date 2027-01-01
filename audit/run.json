@@ -1,0 +1,28 @@
+{
+  "source_revision": "7c908cf3d1dafdd3aab546c287bb0936957c12e1",
+  "library_snapshot": "30e197dd1734f951bf6fe4c386bc58c15c2697fd",
+  "library_mirror": "db9fbe09e17094cbacdcfb7cf824b07a044e93fb",
+  "module_check": "kernel replay over external imports",
+  "kernel_check": "from empty for the union of reachable declarations",
+  "closed_proof": "Langlands.cuspidalCompactInduction",
+  "transporter": "CuspidalInduction.NamedOrbits.section12",
+  "ordinary_and_genuine": "Examples.lean",
+  "build": {
+    "compiled": 431,
+    "checked_cache": 9728,
+    "compiler_warnings": 26,
+    "files_with_warnings": 22,
+    "failures": 0,
+    "declared_entries_compared": 4426,
+    "definitions_and_proofs_compared": 4160,
+    "different_olean_bytes": 431
+  },
+  "utc_completions": {
+    "import_graph": "2026-12-31T18:08:46.809851+00:00",
+    "all_new_modules": "2026-12-31T18:11:30.544787+00:00",
+    "axioms": "2026-12-31T18:13:07.778875+00:00",
+    "source_scan": "2026-12-31T18:18:38.020734+00:00",
+    "independent_build": "2026-12-31T18:27:51.509846+00:00",
+    "empty_kernel": "2026-12-31T21:51:15.315314+00:00"
+  }
+}
